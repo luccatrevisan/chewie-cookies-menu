@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pedidos e entregas - Chewie Cookies</title>
+        <style>
+            :root {
+                color-scheme: light;
+                --chocolate: #4a1f12;
+                --brown: #78351c;
+                --gold: #ffd43b;
+                --cream: #fff3d6;
+                --ink: #35180f;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                min-height: 100vh;
+                margin: 0;
+                background: var(--gold);
+                color: var(--ink);
+                font-family: Arial, sans-serif;
+                line-height: 1.45;
+            }
+
+            main {
+                position: relative;
+                isolation: isolate;
+                width: min(100%, 560px);
+                min-height: 100vh;
+                margin: 0 auto;
+                padding: 18px 22px 24px;
+            }
+
+            main::before {
+                position: absolute;
+                z-index: -1;
+                inset: 0 0 auto;
+                height: 128px;
+                background: var(--chocolate);
+                clip-path: ellipse(88% 82% at 50% 0);
+                content: "";
+            }
+
+            .masthead {
+                color: var(--gold);
+                text-align: center;
+            }
+
+            h1 {
+                margin: 0;
+                font-size: clamp(2.2rem, 8vw, 2.8rem);
+                font-weight: 900;
+                line-height: 1.08;
+                text-shadow: 2px 3px 0 var(--brown);
+            }
+
+            .intro {
+                margin: 18px 0 16px;
+                padding: 12px 16px;
+                border-radius: 14px;
+                background: var(--cream);
+                box-shadow: 0 5px 0 rgba(120, 53, 28, 0.2);
+                font-size: clamp(1.05rem, 4vw, 1.25rem);
+                font-weight: bold;
+                line-height: 1.3;
+                text-align: center;
+            }
+
+            .intro strong {
+                display: block;
+                margin-top: 3px;
+                color: var(--brown);
+            }
+
+            h2 {
+                margin: 0 0 10px;
+                font-size: 1.2rem;
+                line-height: 1.2;
+                text-align: center;
+            }
+
+            .steps {
+                display: grid;
+                gap: 8px;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            .steps li {
+                display: grid;
+                grid-template-columns: 32px minmax(0, 1fr);
+                align-items: start;
+                gap: 10px;
+                padding: 10px 12px;
+                border: 1px solid rgba(74, 31, 18, 0.1);
+                border-radius: 14px;
+                background: rgba(255, 255, 255, 0.62);
+            }
+
+            .step-number {
+                display: grid;
+                width: 30px;
+                height: 30px;
+                place-items: center;
+                border-radius: 50%;
+                background: var(--chocolate);
+                color: var(--gold);
+                font-weight: bold;
+            }
+
+            .steps h3 {
+                margin: 0 0 2px;
+                font-size: 0.98rem;
+                line-height: 1.3;
+            }
+
+            .steps p {
+                margin: 0;
+                font-size: 0.88rem;
+            }
+
+            .benefit {
+                margin-top: 7px !important;
+                padding: 8px 10px;
+                border-left: 4px solid var(--brown);
+                border-radius: 0 10px 10px 0;
+                background: var(--cream);
+            }
+
+            .benefit strong {
+                color: var(--brown);
+            }
+
+            .benefit small {
+                display: block;
+                margin-top: 2px;
+                font-size: 0.78rem;
+            }
+
+            .confirmation {
+                margin: 14px 0 0;
+                padding: 13px 15px;
+                border-radius: 18px;
+                background: var(--cream);
+                box-shadow: 0 7px 0 #b77c28;
+                color: var(--brown);
+                text-align: center;
+            }
+
+            .confirmation strong {
+                display: block;
+                margin-bottom: 3px;
+                font-size: 1.05rem;
+            }
+
+            .confirmation p {
+                margin: 0;
+                font-size: 0.9rem;
+            }
+
+            @media (max-width: 360px) {
+                main {
+                    padding: 14px 14px 20px;
+                }
+
+                .intro {
+                    margin-top: 14px;
+                    padding: 10px 12px;
+                }
+
+                .steps li {
+                    padding: 9px 10px;
+                }
+
+                .confirmation {
+                    margin-top: 11px;
+                    padding: 11px 12px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <header class="masthead">
+                <h1>Mudanças!</h1>
+            </header>
+
+            <p class="intro">
+                Agora estamos trabalhando apenas com encomendas.
+                <strong>Entregas aos domingos!</strong>
+            </p>
+
+            <section aria-labelledby="como-funciona">
+                <h2 id="como-funciona">Como funciona?</h2>
+                <ol class="steps">
+                    <li>
+                        <span class="step-number" aria-hidden="true">1</span>
+                        <div>
+                            <h3>Faça seu pedido</h3>
+                            <p>Escolha os produtos e envie o pedido pelo site.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-number" aria-hidden="true">2</span>
+                        <div>
+                            <h3>Peça com antecedência</h3>
+                            <p>Quanto mais cedo pedir para domingo, maiores podem ser os benefícios.</p>
+                            <p class="benefit">
+                                <strong>Exemplo:</strong> pedidos feitos na segunda-feira podem receber 20% de desconto.
+                                <small>Consulte as condições pelo WhatsApp.</small>
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-number" aria-hidden="true">3</span>
+                        <div>
+                            <h3>Receba no domingo</h3>
+                            <p>As entregas começam a partir das 13h.</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <aside class="confirmation">
+                <strong>Finalize sem pagar agora</strong>
+                <p>A entrega custa R$ 2,99 para toda Niterói e aparece no resumo. Confirmaremos seu pedido pelo WhatsApp.</p>
+            </aside>
+        </main>
+    </body>
+</html>

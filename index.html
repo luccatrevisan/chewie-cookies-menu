@@ -12,58 +12,84 @@
         </header>
 
         <!-- Carrinho Flutuante -->
-        <div class="carrinho-flutuante" onclick="abrirCarrinho()">
+        <button class="carrinho-flutuante" type="button" onclick="abrirCarrinho()">
             🛒 Carrinho
             <span class="badge-carrinho" id="badgeCarrinho">0</span>
-        </div>
+        </button>
 
         <!-- Modal do Carrinho -->
         <div id="modalCarrinho" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
                     <h2>🛒 Seu Pedido</h2>
-                    <span class="close" onclick="fecharCarrinho()">&times;</span>
+                    <button class="close" type="button" aria-label="Fechar carrinho" onclick="fecharCarrinho()">&times;</button>
                 </div>
                 <div class="modal-body">
                     <div id="itensCarrinho"></div>
                     <div class="total-carrinho">
+                        <div class="resumo-carrinho">
+                            <div>Subtotal: R$ <span id="subtotalCarrinho">0,00</span></div>
+                            <div>Entrega: R$ <span id="taxaEntregaCarrinho">0,00</span></div>
+                        </div>
                         <div class="total-valor">Total: R$ <span id="totalCarrinho">0,00</span></div>
                         <div id="avisoMinimo" style="display:none;"></div>
                         <button id="btnFinalizar" class="btn-whatsapp" onclick="enviarWhatsApp()">
-                            📱 Finalizar no WhatsApp
+                            Finalizar no WhatsApp
                         </button>
                     </div>
                 </div>
             </div>
         </div>
 
+        <div id="modalAviso" class="modal modal-aviso" role="dialog" aria-modal="true" aria-label="Aviso sobre pedidos e entregas">
+            <div class="aviso-modal-conteudo">
+                <div class="aviso-modal-cabecalho">
+                    <button class="aviso-modal-fechar" type="button" aria-label="Fechar aviso" onclick="fecharAviso()">&times;</button>
+                </div>
+                <iframe src="aviso.html" title="Aviso sobre encomendas e entregas"></iframe>
+            </div>
+        </div>
+
         <main>
-            <section class="categoria-produto">
+            <nav class="atalhos-categorias" aria-label="Categorias do cardápio">
+                <details>
+                    <summary>Ir para uma categoria</summary>
+                    <div class="atalhos-categorias-links">
+                        <a href="#combos">Combos</a>
+                        <a href="#cookies-sem-recheio">Cookies sem recheio</a>
+                        <a href="#cookies-recheados">Cookies recheados</a>
+                        <a href="#marmitas">Marmitas de cookie</a>
+                        <a href="#chewiezitos">Chewiezitos</a>
+                    </div>
+                </details>
+            </nav>
+
+            <section class="categoria-produto" id="combos">
                 <h2>Combos: Leve Mais e Pague Menos</h2>
                 <section class="container-produto">
                     <div class="item-produto">
-                        <img src="imagens/trincaSemRecheio-300.jpg" alt="Trinca sem Recheio" width="200px">
+                        <img src="imagens/trincaSemRecheio-300.jpg" alt="Trinca sem Recheio" width="200px" loading="lazy">
                         <h3>Trinca sem Recheio</h3>
                         <p>Escolha 3 cookies tradicionais do seu jeito. Combine New York, Chocolatudo e Tradicional Red ou escolha três unidades do mesmo sabor. Uma trinca deliciosa para matar a vontade de cookie.</p>
                         <p><span class="older-price">R$39,00</span> <strong>R$34,32</strong></p>
                         <button class="botao-carrinho" onclick="adicionarAoCarrinho('Trinca sem Recheio', 34.32)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/comboDeOuro300.JPG" alt="Combo de Ouro 2024" width="200px">
+                        <img src="imagens/comboDeOuro300.JPG" alt="Trio Parada Dura" width="200px" loading="lazy">
                         <h3>Trio Parada Dura</h3>
                         <p>Três sabores, zero chances de arrependimento. Esse combo reúne nosso Cookie Chocolatudo, o clássico New York e o irresistível Ninho com Nutella. Três cookies que têm se mantido no nosso top 5 sabores mais desejados por mais de 3 anos seguidos. Pode tentar tirar, mas esse trio nasceu pra ficar.</p>
                         <p><span class="older-price">R$41,00</span> <strong>R$36,08</strong></p>
-                        <button class="botao-carrinho" onclick="adicionarAoCarrinho('Combo de Ouro 2024', 36.08)">Adicionar ao Carrinho</button>
+                        <button class="botao-carrinho" onclick="adicionarAoCarrinho('Trio Parada Dura', 36.08)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/comboTresPassos300.jpg" alt="Combo Três Passos" width="200px">
+                        <img src="imagens/comboTresPassos300.jpg" alt="Combo Três Passos" width="200px" loading="lazy">
                         <h3>Combo Três Passos</h3>
                         <p>O combo reúne os nossos cookies mais irresistíveis em um único lugar. O Red Velvet, o Ninho com Nutella e o Brigadeiro te proporcionam uma experiência única e deliciosa. Prepare-se para uma explosão de sabor em cada mordida e descubra por que cada cookie é como se fosse um passo em direção ao paraíso.</p>
                         <p><span class="older-price">R$41,00</span> <strong>R$36,08</strong></p>
                         <button class="botao-carrinho" onclick="adicionarAoCarrinho('Combo Três Passos', 36.08)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/leve7pague6-300.jpg" alt="Leve 7 Pague 6" width="200px">
+                        <img src="imagens/leve7pague6-300.jpg" alt="Leve 7 Pague 6" width="200px" loading="lazy">
                         <h3>Leve 7 Pague 6 - Cookies Tradicionais</h3>
                         <p>Escolha seus 7 cookies tradicionais favoritos e pague por apenas 6. Você pode misturar New York, Chocolatudo e Tradicional Red ou escolher todos do mesmo sabor. Perfeito para dividir com quem você gosta.</p>
                         <p><span class="older-price">R$91,00</span> <strong>R$78,00</strong></p>
@@ -72,25 +98,25 @@
                 </section>
             </section>
 
-            <section class="categoria-produto">
+            <section class="categoria-produto" id="cookies-sem-recheio">
                 <h2>Cookie Sem Recheio</h2>
                 <section class="container-produto">
                     <div class="item-produto">
-                        <img src="imagens/chocolatudo-200.jpg" alt="" width="200px">
+                        <img src="imagens/chocolatudo-200.jpg" alt="Cookie Tradicional Chocolatudo" width="200px" loading="lazy">
                         <h3>Cookie Tradicional Chocolatudo</h3>
                         <p>Para os verdadeiros apaixonados por chocolate. Um cookie de massa intensamente chocolatuda, com muito sabor de chocolate, do meio amargo até o branco, e uma textura macia e irresistível. Peso: 100g</p>
                         <p><strong>R$13,00</strong></p>
                         <button class="botao-carrinho" onclick="adicionarAoCarrinho('Cookie Tradicional Chocolatudo', 13.00)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/newYork-200.jpg" alt="" width="200px">
+                        <img src="imagens/newYork-200.jpg" alt="Cookie Tradicional New York" width="200px" loading="lazy">
                         <h3>Cookie Tradicional New York</h3>
                         <p>Cookie artesanal inspirado no clássico estilo New York: massa amanteigada, textura macia por dentro e generosos pedaços de chocolate em cada mordida. Peso: 100g</p>
                         <p><strong>R$13,00</strong></p>
                         <button class="botao-carrinho" onclick="adicionarAoCarrinho('Cookie Tradicional New York', 13.00)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/redTradicional-200.jpg" alt="" width="200px">
+                        <img src="imagens/redTradicional-200.jpg" alt="Cookie Tradicional Red" width="200px" loading="lazy">
                         <h3>Cookie Tradicional Red</h3>
                         <p>Nosso cookie de massa Red, com sua clássica coloração avermelhada e sabor delicado. Uma opção especial para quem ama um cookie diferente, mas sem recheio. Peso: 100g</p>
                         <p><strong>R$13,00</strong></p>
@@ -99,32 +125,32 @@
                 </section>
             </section>
 
-            <section class="categoria-produto">
+            <section class="categoria-produto" id="cookies-recheados">
                 <h2>Cookie Recheado</h2>
                 <section class="container-produto">
                     <div class="item-produto">
-                        <img src="imagens/brigadeiro-200.jpg" alt="Cookie Brigadeiro" width="200px">
+                        <img src="imagens/brigadeiro-200.jpg" alt="Cookie Brigadeiro" width="200px" loading="lazy">
                         <h3>Cookie Brigadeiro</h3>
                         <p>Cookie artesanal com massa macia e recheio super cremoso de brigadeiro. A combinação perfeita para quem não abre mão de um bom chocolate. Peso: 100g</p>
                         <p><strong>R$11,00</strong></p>
                         <button class="botao-carrinho" onclick="adicionarAoCarrinho('Cookie Brigadeiro', 11.00)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/redVelvet-200.jpg" alt="Cookie Red Velvet" width="200px">
+                        <img src="imagens/redVelvet-200.jpg" alt="Cookie Red Velvet" width="200px" loading="lazy">
                         <h3>Cookie Red Velvet</h3>
                         <p>Nosso clássico Red Velvet em uma versão ainda mais especial: massa avermelhada e macia, com um recheio de brigadeiro de cream cheese que transforma cada mordida em uma experiência única. Peso: 100g</p>
                         <p><strong>R$15,00</strong></p>
                         <button class="botao-carrinho" onclick="adicionarAoCarrinho('Cookie Red Velvet', 15.00)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/ninhoNutella-200.jpg" alt="Cookie Ninho com Nutella" width="200px">
+                        <img src="imagens/ninhoNutella-200.jpg" alt="Cookie Ninho com Nutella" width="200px" loading="lazy">
                         <h3>Cookie Ninho com Nutella</h3>
                         <p>A dupla que conquista qualquer apaixonado por doces. Cookie com massa de chocolate unindo a cremosidade de um delicioso creme de Ninho e ao sabor imcomparável da Nutella. Peso: 100g</p>
                         <p><strong>R$15,00</strong></p>
                         <button class="botao-carrinho" onclick="adicionarAoCarrinho('Cookie Ninho com Nutella', 15.00)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/nutella-200.jpg" alt="Cookie Nutella" width="200px">
+                        <img src="imagens/nutella-200.jpg" alt="Cookie Nutella" width="200px" loading="lazy">
                         <h3>Cookie Nutella</h3>
                         <p>Um cookie artesanal de massa macia, recheado com Nutella original. Uma combinação irresistível para quem ama o sabor inconfundível de avelã. Peso: 100g</p>
                         <p><strong>R$15,50</strong></p>
@@ -133,39 +159,39 @@
                 </section>
             </section>
 
-            <section class="categoria-produto">
+            <section class="categoria-produto" id="marmitas">
                 <h2>Marmita de Cookie</h2>
                 <section class="container-produto">
                     <div class="item-produto">
-                        <img src="imagens/brookie.png" alt="Marmita de Cookie Brookie" width="200px">
+                        <img src="imagens/brookie.png" alt="Marmita de Cookie Brookie" width="200px" loading="lazy">
                         <h3>Marmita de Cookie Brookie</h3>
                         <p>A união de dois clássicos em uma só sobremesa. Uma deliciosa combinação de cookie e brownie, com textura macia e muito sabor de chocolate, sem recheio. Perfeita para comer de colher. Peso: 130g | Tamanho: 220ml</p>
                         <p><strong>R$18,00</strong></p>
-                        <button class="botao-carrinho" onclick="adicionarAoCarrinho('Marmita de Cookie Brigadeiro', 18.00)">Adicionar ao Carrinho</button>
+                        <button class="botao-carrinho" onclick="adicionarAoCarrinho('Marmita de Cookie Brookie', 18.00)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/marmita-brigadeiro200.jpg" alt="Marmita de Cookie Brigadeiro" width="200px">
+                        <img src="imagens/marmita-brigadeiro200.jpg" alt="Marmita de Cookie Brigadeiro" width="200px" loading="lazy">
                         <h3>Marmita de Cookie Brigadeiro</h3>
                         <p>Uma sobremesa generosa com camadas de cookie e brigadeiro cremoso. A escolha perfeita para quem ama chocolate e quer aproveitar uma experiência de colher. Peso: 160g | Tamanho: 220ml</p>
                         <p><strong>R$18,00</strong></p>
                         <button class="botao-carrinho" onclick="adicionarAoCarrinho('Marmita de Cookie Brigadeiro', 18.00)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/marmita-red-velvet200.jpg" alt="Marmita de Cookie Red Velvet" width="200px">
+                        <img src="imagens/marmita-red-velvet200.jpg" alt="Marmita de Cookie Red Velvet" width="200px" loading="lazy">
                         <h3>Marmita de Cookie Red Velvet</h3>
                         <p>Uma deliciosa sobremesa com camadas de cookie Red Velvet e muito sabor em cada colherada. Uma versão de colher de um dos sabores mais especiais da Chewie. Peso: 160g | Tamanho: 220ml</p>
                         <p><strong>R$23,00</strong></p>
                         <button class="botao-carrinho" onclick="adicionarAoCarrinho('Marmita de Cookie Red Velvet', 23.00)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/marmita-ninho-nutella200.jpg" alt="Marmita de Cookie Ninho com Nutella" width="200px">
+                        <img src="imagens/marmita-ninho-nutella200.jpg" alt="Marmita de Cookie Ninho com Nutella" width="200px" loading="lazy">
                         <h3>Marmita de Cookie Ninho com Nutella</h3>
                         <p>Camadas de cookie com a combinação irresistível de brigadeiro de leite ninho e Nutella. Uma sobremesa cremosa, generosa e feita para quem ama essa dupla. Peso: 160g | Tamanho: 220ml</p>
                         <p><strong>R$23,00</strong></p>
                         <button class="botao-carrinho" onclick="adicionarAoCarrinho('Marmita de Cookie Ninho com Nutella', 23.00)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/marmita-nutella200.jpg" alt="Marmita de Cookie Nutella" width="200px">
+                        <img src="imagens/marmita-nutella200.jpg" alt="Marmita de Cookie Nutella" width="200px" loading="lazy">
                         <h3>Marmita de Cookie Nutella</h3>
                         <p>Uma sobremesa para os apaixonados por Nutella. Camadas de cookie acompanhadas de muito creme de avelã com chocolate, em uma combinação deliciosa para comer de colher. Peso: 160g | Tamanho: 220ml</p>
                         <p><strong>R$25,00</strong></p>
@@ -174,25 +200,25 @@
                 </section>
             </section>
 
-            <section class="categoria-produto">
+            <section class="categoria-produto" id="chewiezitos">
                 <h2>Chewiezitos</h2>
                 <section class="container-produto">
                     <div class="item-produto">
-                        <img src="imagens/chewiezitoChocolate-200.jpg" alt="Chewiezitos Chocolate" width="200px">
+                        <img src="imagens/chewiezitoChocolate-200.jpg" alt="Chewiezitos Chocolate" width="200px" loading="lazy">
                         <h3>Chewiezitos Chocolate</h3>
                         <p>Pequenos no tamanho, grandes no sabor. Mini cookies de chocolate com textura macia e sabor intenso. A embalagem vem com 10 unidades para aproveitar a qualquer hora.</p>
                         <p><strong>R$15,50</strong></p>
                         <button class="botao-carrinho" onclick="adicionarAoCarrinho('Chewiezitos Chocolate', 15.50)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/chewiezitosBaunilha-200.jpg" alt="Chewiezitos Baunilha" width="200px">
+                        <img src="imagens/chewiezitosBaunilha-200.jpg" alt="Chewiezitos Baunilha" width="200px" loading="lazy">
                         <h3>Chewiezitos Baunilha</h3>
                         <p>Nossos mini cookies de baunilha, com textura macia e aquele sabor amanteigado que conquista a cada mordida. São 10 unidades para beliscar, compartilhar ou aproveitar sozinho.</p>
                         <p><strong>R$15,50</strong></p>
                         <button class="botao-carrinho" onclick="adicionarAoCarrinho('Chewiezitos Baunilha', 15.50)">Adicionar ao Carrinho</button>
                     </div>
                     <div class="item-produto">
-                        <img src="imagens/chewiezitosRed-200.jpg" alt="Chewiezitos Red" width="200px">
+                        <img src="imagens/chewiezitosRed-200.jpg" alt="Chewiezitos Red" width="200px" loading="lazy">
                         <h3>Chewiezitos Red</h3>
                         <p>A versão mini do nosso sabor Red. Pequenos cookies de massa avermelhada e com pedaços de chocolate branco, perfeitos para beliscar e compartilhar. 10 unidades por embalagem.</p>
                         <p><strong>R$15,50</strong></p>
